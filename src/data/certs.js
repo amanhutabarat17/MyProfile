@@ -27,6 +27,7 @@ export const certData = [
     icon: "🌐",
     type: "Certificate of Participation",
     image: "/assets/certs/google-io.jpg",
+    moment: "/assets/moments/google-io-bg.webp",
     description: "Event tahunan Google Developer Groups Medan yang menghadirkan sesi teknis seputar teknologi terbaru Google, mulai dari AI/ML, Flutter, Firebase, hingga Google Cloud Platform.",
   },
   {

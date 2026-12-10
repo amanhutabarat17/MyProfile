@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { certData } from "../data/certs";
+import { asset } from "../lib/asset";
 import { Title, Shot } from "./ui";
+
+/* Foto acara jadi latar seksi; makin terang saat sertifikatnya dipilih */
+const backdrop = certData.find((c) => c.moment);
 
 /* Tenang dan mudah dibaca: daftar di kiri, satu sertifikat utuh di kanan */
 export default function Certifications() {
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState(null);
   const current = certData[active];
+  const spotlight = backdrop && current === backdrop;
 
   useEffect(() => {
     if (!zoom) return;
@@ -17,8 +22,14 @@ export default function Certifications() {
   }, [zoom]);
 
   return (
-    <section id="certifications" className="section certs">
+    <section id="certifications" className={`section certs ${backdrop ? "has-bg" : ""} ${spotlight ? "spotlight" : ""}`}>
       <Title calm>Certifications</Title>
+      {backdrop && (
+        <div className="certs-bg" aria-hidden="true">
+          <img src={asset(backdrop.moment)} alt="" loading="lazy" decoding="async" />
+        </div>
+      )}
+      {backdrop?.momentCaption && <p className="certs-credit">{backdrop.momentCaption}</p>}
       <div className="certs-grid">
         <ul className="cert-list">
           {certData.map((c, i) => (

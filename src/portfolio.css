@@ -125,6 +125,12 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 .found li { animation: rise .6s var(--ease); }
 .found li::before { content: "✦ "; color: var(--sulfur); }
 .found .reward { color: var(--sulfur); font-weight: 800; }
+.polaroids { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 6px; }
+.polaroid { width: clamp(96px,12vw,140px); padding: 7px 7px 22px; background: #f3efe6; border-radius: 3px; rotate: var(--tilt); box-shadow: 0 10px 24px rgba(0,0,0,.55); transition: rotate .3s var(--ease), translate .3s var(--ease); animation: drop .5s var(--ease) both; }
+.polaroid:nth-child(2) { animation-delay: .08s; } .polaroid:nth-child(3) { animation-delay: .16s; }
+.polaroid:hover, .polaroid:focus-visible { rotate: 0deg; translate: 0 -4px; }
+.polaroid img, .polaroid .shot-missing { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+@keyframes drop { from { opacity: 0; translate: 0 -14px; } }
 .secret { position: absolute; width: 48px; height: 48px; text-align: center; font-size: 24px; color: var(--sulfur); opacity: 0; transition: opacity .3s; }
 .about::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 200px at var(--mx) var(--my), rgba(255,215,140,.16), transparent); }
 /* bintang hanya terlihat di dekat cahaya */
@@ -193,6 +199,18 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 .cert-paper:hover > * { filter: none; }
 @keyframes fade { from { opacity: 0; } }
 .cert-inline { display: none; }
+/* latar foto acara: selebar layar walau .section dibatasi 1320px */
+.certs.has-bg { position: relative; isolation: isolate; }
+/* desktop: foto jadi sampul di kanan atas, di belakang judul, lalu memudar sebelum daftar */
+.certs-bg { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: clamp(400px, 64vh, 600px); translate: -50% 0; overflow: hidden; pointer-events: none; }
+.certs-bg img { position: absolute; right: 0; top: 0; width: min(50%, 720px); height: 100%; object-fit: cover; object-position: center 30%; opacity: .62; filter: saturate(.85);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%), linear-gradient(180deg, #000 55%, transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%), linear-gradient(180deg, #000 55%, transparent 100%); mask-composite: intersect;
+  transition: opacity .7s var(--ease), filter .7s var(--ease); }
+.certs.spotlight .certs-bg img { opacity: .9; filter: none; }
+.certs-credit { position: relative; margin: -30px 0 0; max-width: 34ch; font-size: 13px; line-height: 1.5; color: var(--mist); text-shadow: 0 1px 10px #000; }
+.certs.has-bg .certs-grid { margin-top: clamp(110px, 20vh, 200px); }
+.cert-paper { backdrop-filter: blur(6px); background: rgba(21,26,26,.82); }
 
 /* ---------- kontak ---------- */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
@@ -266,6 +284,14 @@ footer { margin-top: 90px; font-size: 12px; color: var(--ash); }
   .cert-view { display: none; }
   .cert-row { opacity: 1; }
   .cert-inline { display: block; width: 100%; aspect-ratio: 4/3; margin-bottom: 22px; padding: 10px; border-radius: 12px; background: var(--rock); }
+  /* HP: foto jadi sampul di atas seksi, lalu memudar ke latar gelap */
+  /* HP: foto jadi pita sendiri di bawah judul, tidak ditimpa teks */
+  .certs-bg { position: relative; z-index: 0; top: auto; height: auto; aspect-ratio: 4/3; max-height: 62svh; margin: -24px 0 0; }
+  .certs-bg img { position: static; display: block; width: 100%; height: 100%; opacity: .9; filter: none; object-position: center 24%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 70%, transparent 100%); }
+  .certs-credit { margin: 4px 0 32px; max-width: none; color: var(--ash); }
+  .certs.has-bg .certs-grid { margin-top: 0; }
+  .cert-list li { background: rgba(12,15,15,.55); backdrop-filter: blur(4px); }
   .contact-grid { grid-template-columns: 1fr; }
   .lightbox { padding: 70px 14px 24px; }
 }

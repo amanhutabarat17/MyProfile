@@ -26,7 +26,7 @@ export const webProjects = [
     eyebrow: "Proyek Skripsi — Python + Streamlit",
     title: "Prediksi Harga Saham Sektor Energi Terbarukan",
     desc: "Tersedia inputan excel untuk data historis harga saham, lalu model prediksi berbasis Random Forest Regression dan Exponential Moving Average akan memproses data tersebut dan menampilkan hasil prediksi harga saham di masa depan. Dilengkapi visualisasi grafik interaktif untuk memudahkan analisis.",
-    tech: ["Streamlit", "SQLite", "Midtrans"],
+    tech: ["Python", "Random Forest", "Streamlit", "SQLite"],
     link: "https://github.com/amanhutabarat17/RenewableStockPrediction.git",
     images: [
       { path: "/assets/prediksiUI.png", caption: "Tampilan sistem prediksi harga saham untuk PT.KEEN dan PT.ARKO, harga saham akan diprediksi apabila kita telah memasukkan file excel yang berisi history harga saham masing-masing perusahaan. Kita juga bisa memilih hasil prediksi mana yang akan ditampilkan dilayar utama." },
